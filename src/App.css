@@ -1,0 +1,1134 @@
+﻿/* ==========================================================
+   THE CURIOUS MINDS ACADEMY - MICROCOURSES
+   CENTRAL APPLICATION STYLESHEET
+   ==========================================================
+
+   This stylesheet controls the appearance of the entire
+   React application.
+
+   CONTENTS
+
+   1. Global application styles
+   2. Home page
+   3. Course cards
+   4. Course details
+   5. Manage Courses dashboard
+   6. Dashboard statistics
+   7. Dashboard layout
+   8. Form fields
+   9. Course preview
+   10. Publication status
+   11. Image library
+   12. Empty course selection
+   13. Action buttons
+   14. Success and error messages
+   15. Responsive design
+
+   ========================================================== */
+
+
+/* ==========================================================
+   1. GLOBAL APPLICATION STYLES
+   ========================================================== */
+
+/* :root represents the root HTML element.
+   These settings apply throughout the application. */
+
+:root {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  /* The application uses a light colour scheme. */
+  color-scheme: light;
+
+  /* Default text and background colours. */
+  color: #243047;
+  background-color: #f5f7fb;
+
+  /* Improve the appearance of text. */
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* The universal selector (*) applies to every HTML element.
+
+   border-box means that padding and borders are included
+   within an element's specified width and height.
+
+   This makes layouts easier to calculate. */
+
+* {
+  box-sizing: border-box;
+}
+
+
+/* Remove the browser's default margin around the page. */
+
+body {
+  margin: 0;
+}
+
+
+/* Default appearance of hyperlinks. */
+
+a {
+  font-weight: 400;
+  color: #2b78e4;
+  text-decoration: none;
+}
+
+
+/* :hover applies when the mouse moves over an element. */
+
+a:hover {
+  color: #535bf2;
+}
+
+
+/* Default appearance of buttons throughout the application. */
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+
+  /* Internal spacing: vertical and horizontal. */
+  padding: 0.6em 1.2em;
+
+  font-size: 1em;
+  font-weight: 500;
+
+  /* Use the same font as the surrounding page. */
+  font-family: inherit;
+
+  /* Display a hand-shaped mouse pointer. */
+  cursor: pointer;
+
+  /* Animate changes to the border colour. */
+  transition: border-color 0.25s;
+}
+
+
+/* ==========================================================
+   2. HOME PAGE
+   ========================================================== */
+
+/* The Home and Course Details pages share the same
+   maximum width and horizontal spacing. */
+
+.home-page,
+.course-details {
+  max-width: 1200px;
+
+  /* Centre the page horizontally. */
+  margin: 0 auto;
+
+  /* Add space inside the page boundaries. */
+  padding: 24px 16px;
+}
+
+
+/* Centre the academy name and introduction. */
+
+.home-header {
+  text-align: center;
+  padding: 32px 16px;
+}
+
+
+/* Main academy heading. */
+
+.home-header h1 {
+  color: #173b70;
+}
+
+
+/* Add space below the Available Courses heading. */
+
+.courses-section h2 {
+  margin-bottom: 24px;
+}
+
+
+/* ==========================================================
+   3. COURSE CARDS
+   ========================================================== */
+
+/* CSS Grid arranges the courses into rows and columns.
+
+   The default layout contains one column for mobile devices.
+   Media queries later increase the number of columns. */
+
+.courses-grid {
+  display: grid;
+
+  /* One column using all available width. */
+  grid-template-columns: 1fr;
+
+  /* Space between individual cards. */
+  gap: 24px;
+}
+
+
+/* Individual course card. */
+
+.course-card {
+  background: white;
+
+  /* Rounded corners. */
+  border-radius: 12px;
+
+  /* Prevent content from extending beyond the card. */
+  overflow: hidden;
+
+  /* Add a subtle shadow underneath the card. */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+
+  /* Arrange the image and content vertically. */
+  display: flex;
+  flex-direction: column;
+
+  /* Allow cards in the same grid row to share a height. */
+  height: 100%;
+}
+
+
+/* Course image displayed at the top of each card. */
+
+.course-card-image {
+  width: 100%;
+  height: 200px;
+
+  /* Fill the image area without distorting the image.
+     Some cropping may occur. */
+  object-fit: cover;
+}
+
+
+/* Container for the course title, description and button. */
+
+.course-card-content {
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+
+  /* Expand to fill the remaining card space. */
+  flex: 1;
+}
+
+
+/* Course title displayed inside each card. */
+
+.course-card-content h2 {
+  font-size: 1.3rem;
+}
+
+
+/* Shared appearance for View Details and Enrol Now buttons. */
+
+.course-details-button,
+.enroll-button {
+  display: inline-block;
+  padding: 12px 20px;
+
+  background: #1769aa;
+  color: white;
+
+  text-decoration: none;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+
+/* Keep the View Details button at the bottom of the card.
+
+   This helps align buttons even when course descriptions
+   have different lengths. */
+
+.course-details-button {
+  margin-top: auto;
+  align-self: flex-start;
+}
+
+
+/* Darken buttons when the mouse moves over them.
+
+   Explicitly retain white text so the global hyperlink
+   hover colour does not override the button colour. */
+
+.course-details-button:hover,
+.enroll-button:hover {
+  background: #104c7c;
+  color: white;
+}
+
+
+/* ==========================================================
+   4. COURSE DETAILS PAGE
+   ========================================================== */
+
+/* Container for an individual course. */
+
+.course-details {
+  background: white;
+  border-radius: 12px;
+
+  margin-top: 32px;
+  margin-bottom: 32px;
+}
+
+
+/* Large image displayed on the Course Details page. */
+
+.course-details-image {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+
+/* Instructor, duration and category information. */
+
+.course-information {
+  margin: 24px 0;
+}
+
+
+/* Container for the list of course modules. */
+
+.course-modules {
+  margin-bottom: 32px;
+}
+
+
+/* Add vertical spacing between individual lessons. */
+
+.course-modules li {
+  margin-bottom: 12px;
+}
+
+
+/* Back to Courses navigation link. */
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 24px;
+}
+
+
+/* ==========================================================
+   5. MANAGE COURSES DASHBOARD
+   ========================================================== */
+
+/* Main container for the administration page. */
+
+.manage-dashboard {
+  max-width: 1280px;
+  margin: 0 auto;
+
+  /* Top, horizontal and bottom padding. */
+  padding: 36px 24px 60px;
+
+  color: #243047;
+}
+
+
+/* Dashboard heading container. */
+
+.manage-heading {
+  margin-bottom: 28px;
+}
+
+
+/* Small uppercase administration heading. */
+
+.manage-eyebrow {
+  margin: 0 0 10px;
+  color: #1769aa;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  /* Increase the space between characters. */
+  letter-spacing: 1.4px;
+
+  /* Display all characters in uppercase. */
+  text-transform: uppercase;
+}
+
+
+/* Description displayed underneath the dashboard heading. */
+
+.manage-subtitle {
+  margin: 0;
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   6. DASHBOARD STATISTICS
+   ========================================================== */
+
+/* Display three statistics:
+
+   - Total courses
+   - Published courses
+   - Unpublished courses
+*/
+
+.manage-stats {
+  display: grid;
+
+  /* Create three equal-width columns.
+
+     minmax(0, 1fr) allows each column to shrink
+     when available screen space is limited. */
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+
+/* Individual statistics card. */
+
+.manage-stat {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+  padding: 22px;
+
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+
+  box-shadow: 0 4px 12px rgba(18, 46, 82, 0.05);
+}
+
+
+/* Statistics label. */
+
+.manage-stat span {
+  color: #64748b;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+
+/* Large numeric statistics value. */
+
+.manage-stat strong {
+  color: #173b70;
+  font-size: 32px;
+  font-weight: 700;
+}
+
+
+/* ==========================================================
+   7. DASHBOARD LAYOUT
+   ========================================================== */
+
+/* The administration dashboard has two columns.
+
+   Left:  Course selection, preview and image library.
+   Right: Course editing form.
+
+   The right column receives more available space.
+*/
+
+.manage-layout {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.9fr)
+    minmax(0, 1.5fr);
+
+  gap: 24px;
+
+  /* Align both panels at the top. */
+  align-items: start;
+}
+
+
+/* Shared appearance of both dashboard panels. */
+
+.manage-panel {
+  /* Allow grid items to shrink without overflowing. */
+  min-width: 0;
+
+  padding: 26px;
+
+  background: #ffffff;
+  border: 1px solid #e5eaf2;
+  border-radius: 16px;
+
+  box-shadow: 0 6px 20px rgba(18, 46, 82, 0.06);
+}
+
+
+/* Panel heading container. */
+
+.manage-panel-heading {
+  margin-bottom: 24px;
+}
+
+
+/* Panel title. */
+
+.manage-panel-heading h2 {
+  margin: 0 0 8px;
+  color: #173b70;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+
+/* Explanatory text below each panel title. */
+
+.manage-panel-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+
+/* ==========================================================
+   8. FORM FIELDS
+   ========================================================== */
+
+/* Apply these styles only to labels inside the dashboard. */
+
+.manage-dashboard label {
+  display: block;
+  margin-bottom: 8px;
+
+  color: #334155;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+
+/* Shared appearance of text fields, dropdown lists
+   and multiline textareas.
+
+   Grouping selectors avoids repeating the same CSS. */
+
+.manage-dashboard input,
+.manage-dashboard select,
+.manage-dashboard textarea {
+  display: block;
+  width: 100%;
+
+  padding: 12px 14px;
+
+  background: #ffffff;
+  color: #243047;
+
+  border: 1px solid #d7dfeb;
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+
+  /* Smoothly animate changes to borders and shadows. */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+
+/* :focus applies when the user selects a field using
+   the mouse or keyboard.
+
+   A blue border and shadow identify the active field. */
+
+.manage-dashboard input:focus,
+.manage-dashboard select:focus,
+.manage-dashboard textarea:focus {
+  outline: none;
+
+  border-color: #1769aa;
+
+  box-shadow: 0 0 0 3px rgba(23, 105, 170, 0.14);
+}
+
+
+/* Allow textareas to expand vertically but not horizontally. */
+
+.manage-dashboard textarea {
+  resize: vertical;
+  min-height: 85px;
+}
+
+
+/* Add space below each form field. */
+
+.manage-field {
+  margin-bottom: 22px;
+}
+
+
+/* Display two related fields beside one another.
+
+   Example: Duration and Category. */
+
+.manage-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+
+/* Small explanatory text below a form field. */
+
+.manage-field small {
+  display: block;
+  margin-top: 7px;
+
+  color: #64748b;
+  font-size: 12px;
+}
+
+
+/* ==========================================================
+   9. COURSE IMAGE PREVIEW
+   ========================================================== */
+
+/* Preview card for the selected course. */
+
+.manage-preview {
+  margin-top: 24px;
+  overflow: hidden;
+
+  background: #f5f7fb;
+  border: 1px solid #e5eaf2;
+  border-radius: 14px;
+}
+
+
+/* The > selector targets only images that are direct
+   children of the preview container. */
+
+.manage-preview > img {
+  display: block;
+
+  width: 100%;
+  height: 230px;
+
+  object-fit: cover;
+}
+
+
+/* Display a placeholder when no course image is selected. */
+
+.manage-image-placeholder {
+  display: grid;
+
+  /* Centre content vertically and horizontally. */
+  place-items: center;
+
+  height: 230px;
+  padding: 20px;
+
+  background: #e9eff7;
+  color: #64748b;
+
+  text-align: center;
+}
+
+
+/* Course information underneath the preview image. */
+
+.manage-preview-content {
+  padding: 20px;
+}
+
+
+/* Preview course title. */
+
+.manage-preview-content h3 {
+  margin: 0 0 8px;
+  color: #173b70;
+  font-size: 20px;
+}
+
+
+/* Preview category and duration. */
+
+.manage-preview-content p {
+  margin: 0 0 14px;
+  color: #64748b;
+  font-size: 14px;
+}
+
+
+/* ==========================================================
+   10. PUBLICATION STATUS
+   ========================================================== */
+
+/* Shared appearance of publication status labels. */
+
+.manage-status {
+  display: inline-block;
+
+  padding: 6px 12px;
+
+  /* A large border radius creates a pill-shaped label. */
+  border-radius: 999px;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+/* Green label for published courses.
+
+   Both CSS classes must exist on the same element. */
+
+.manage-status.published {
+  background: #dcfce7;
+  color: #166534;
+}
+
+
+/* Amber label for unpublished courses.
+
+   The hidden class describes the publication status.
+   It does not hide the element itself. */
+
+.manage-status.hidden {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+
+/* ==========================================================
+   11. COURSE IMAGE LIBRARY
+   ========================================================== */
+
+/* Container for the image selection controls. */
+
+.manage-image-picker {
+  margin-top: 28px;
+}
+
+
+/* Image library heading. */
+
+.manage-image-picker h3 {
+  margin: 0 0 8px;
+  color: #173b70;
+  font-size: 18px;
+}
+
+
+/* Image selection instructions. */
+
+.manage-image-picker p {
+  margin: 0 0 14px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+
+/* Display the image thumbnails in three columns. */
+
+.manage-image-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  gap: 10px;
+  margin-top: 16px;
+}
+
+
+/* Each thumbnail is contained inside a clickable button. */
+
+.manage-image-option {
+  padding: 3px;
+
+  background: #ffffff;
+  border: 2px solid transparent;
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  transition: border-color 0.2s, transform 0.2s;
+}
+
+
+/* Highlight and slightly raise the image when hovered. */
+
+.manage-image-option:hover {
+  border-color: #93b9d9;
+
+  /* Move the element upward by two pixels. */
+  transform: translateY(-2px);
+}
+
+
+/* Highlight the image currently selected in React state. */
+
+.manage-image-option.selected {
+  border-color: #1769aa;
+  background: #edf5fc;
+}
+
+
+/* Keep all image thumbnails at the same proportions. */
+
+.manage-image-option img {
+  display: block;
+  width: 100%;
+
+  /* Four units wide for every three units high. */
+  aspect-ratio: 4 / 3;
+
+  object-fit: cover;
+  border-radius: 7px;
+}
+
+
+/* Informational message when no images are available. */
+
+.manage-muted {
+  padding: 12px;
+
+  background: #f5f7fb;
+  border-radius: 8px;
+
+  color: #64748b;
+}
+
+
+/* ==========================================================
+   12. EMPTY COURSE SELECTION
+   ========================================================== */
+
+/* Display instructions before a course is selected. */
+
+.manage-empty {
+  padding: 80px 20px;
+
+  text-align: center;
+  color: #64748b;
+}
+
+
+/* Large pencil icon displayed in the empty editor. */
+
+.manage-empty-icon {
+  margin-bottom: 14px;
+  color: #1769aa;
+  font-size: 42px;
+}
+
+
+/* Empty editor heading. */
+
+.manage-empty h3 {
+  margin: 0 0 10px;
+  color: #173b70;
+  font-size: 20px;
+}
+
+
+/* Empty editor instructions. */
+
+.manage-empty p {
+  max-width: 350px;
+
+  /* Centre the paragraph horizontally. */
+  margin: 0 auto;
+
+  line-height: 1.6;
+}
+
+
+/* ==========================================================
+   13. ACTION BUTTONS
+   ========================================================== */
+
+/* Container for the Save Changes and publication buttons. */
+
+.manage-actions {
+  display: flex;
+
+  /* Position buttons toward the right side. */
+  justify-content: flex-end;
+
+  /* Allow buttons to wrap when space is limited. */
+  flex-wrap: wrap;
+
+  gap: 12px;
+
+  padding-top: 22px;
+  border-top: 1px solid #e5eaf2;
+}
+
+
+/* Shared styles for both administration buttons. */
+
+.manage-button-primary,
+.manage-button-secondary {
+  padding: 12px 22px;
+
+  border-radius: 9px;
+
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: background 0.2s, transform 0.2s;
+}
+
+
+/* Primary button: Save Changes. */
+
+.manage-button-primary {
+  background: #1769aa;
+  color: #ffffff;
+
+  border: 1px solid #1769aa;
+}
+
+
+/* Darken and slightly raise the primary button. */
+
+.manage-button-primary:hover {
+  background: #104c7c;
+  transform: translateY(-1px);
+}
+
+
+/* Default appearance of the secondary button.
+
+   ManageCourses.jsx supplies additional inline colours
+   according to the current publication status. */
+
+.manage-button-secondary {
+  background: #ffffff;
+  color: #173b70;
+
+  border: 1px solid #cbd5e1;
+}
+
+
+/* Default hover appearance of the secondary button.
+
+   Inline background styles may override this rule. */
+
+.manage-button-secondary:hover {
+  background: #f1f5f9;
+}
+
+
+/* :disabled applies when a button cannot be clicked.
+
+   React disables these buttons while an API request
+   is being processed. */
+
+.manage-dashboard button:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  /* Prevent disabled buttons from moving on hover. */
+  transform: none;
+}
+
+
+/* ==========================================================
+   14. SUCCESS AND ERROR MESSAGES
+   ========================================================== */
+
+/* Shared appearance of API feedback messages. */
+
+.manage-message {
+  margin-top: 20px;
+  padding: 14px 18px;
+
+  border-radius: 9px;
+  font-size: 14px;
+
+  /* Allow long error messages to wrap instead of
+     extending beyond the panel. */
+
+  overflow-wrap: anywhere;
+}
+
+
+/* Green feedback after a successful API operation. */
+
+.manage-message.success {
+  background: #dcfce7;
+  color: #166534;
+}
+
+
+/* Red feedback when an API operation fails. */
+
+.manage-message.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+
+/* ==========================================================
+   15. RESPONSIVE DESIGN
+   ==========================================================
+
+   Media queries apply different CSS rules depending
+   on the available screen width.
+
+   This allows the same application to work on mobile,
+   tablet, laptop and desktop screens.
+
+   ========================================================== */
+
+
+/* ----------------------------------------------------------
+   15.1 TABLET COURSE CATALOGUE
+
+   At 600 pixels or wider, display two course columns.
+   ---------------------------------------------------------- */
+
+@media (min-width: 600px) {
+
+  .courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   15.2 DESKTOP COURSE CATALOGUE
+
+   At 1000 pixels or wider, display three course columns.
+   ---------------------------------------------------------- */
+
+@media (min-width: 1000px) {
+
+  .courses-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   15.3 TABLET ADMINISTRATION DASHBOARD
+
+   At 900 pixels or narrower, display the dashboard
+   panels vertically instead of side by side.
+   ---------------------------------------------------------- */
+
+@media (max-width: 900px) {
+
+  .manage-layout {
+    grid-template-columns: 1fr;
+  }
+
+}
+
+
+/* ----------------------------------------------------------
+   15.4 MOBILE ADMINISTRATION DASHBOARD
+
+   At 600 pixels or narrower, reduce spacing and
+   reorganise fields and buttons for smaller screens.
+   ---------------------------------------------------------- */
+
+@media (max-width: 600px) {
+
+  /* Reduce the outer dashboard spacing. */
+
+  .manage-dashboard {
+    padding: 20px 14px 40px;
+  }
+
+
+  /* Reduce spacing between statistics cards. */
+
+  .manage-stats {
+    gap: 8px;
+  }
+
+
+  /* Reduce the internal size of statistics cards. */
+
+  .manage-stat {
+    padding: 14px 10px;
+  }
+
+
+  /* Use smaller statistics labels. */
+
+  .manage-stat span {
+    font-size: 12px;
+  }
+
+
+  /* Use smaller statistics numbers. */
+
+  .manage-stat strong {
+    font-size: 24px;
+  }
+
+
+  /* Reduce dashboard panel padding. */
+
+  .manage-panel {
+    padding: 18px;
+  }
+
+
+  /* Display form fields vertically. */
+
+  .manage-field-row {
+    grid-template-columns: 1fr;
+  }
+
+
+  /* Display two image thumbnails per row. */
+
+  .manage-image-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+
+  /* Stack the action buttons vertically. */
+
+  .manage-actions {
+    flex-direction: column;
+  }
+
+
+  /* Make each action button fill the available width. */
+
+  .manage-actions button {
+    width: 100%;
+  }
+
+
+  /* Reduce spacing in the empty course editor. */
+
+  .manage-empty {
+    padding: 50px 15px;
+  }
+
+}
